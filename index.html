@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonhub Key Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .container {
+            background: rgba(22, 33, 62, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .offer-box {
+            background: #1a1a2e;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+        }
+        .offer-title {
+            color: #ffcc00;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .offer-desc {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .offer-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            color: #0f0f1a;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .offer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+        .key-result {
+            display: none;
+            background: #0f3460;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .key-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .key-code {
+            background: #16213e;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            letter-spacing: 3px;
+            border: 2px solid #00ff88;
+        }
+        .copy-btn {
+            background: #00ff88;
+            color: #0f0f1a;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .copy-btn:hover { background: #00cc6a; }
+        .timer {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        .feature {
+            background: #1a1a2e;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        .feature span { color: #00ff88; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ZONHUB</h1>
+        <p class="subtitle">Key Generator - Valid 24 Hours</p>
+        
+        <div class="offer-box">
+            <p class="offer-title">Free Key</p>
+            <p class="offer-desc">Selesaikan 1 offer singkat untuk unlock key</p>
+            
+            <!-- PASTE LINKVERTISE LINK DI SINI -->
+            <a href="YOUR_LINKVERTISE_LINK_HERE" target="_blank" class="offer-btn">
+                DAPATKAN KEY FREE
+            </a>
+        </div>
+        
+        <div class="key-result" id="keyResult">
+            <p class="key-label">Your Key</p>
+            <div class="key-code" id="keyCode">ZH-XXXXXX-XXXXXX</div>
+            <button class="copy-btn" onclick="copyKey()">COPY KEY</button>
+        </div>
+        
+        <div class="timer" id="timer"></div>
+        
+        <div class="features">
+            <div class="feature"><span>24h</span> Key Valid</div>
+            <div class="feature"><span>Free</span> No Cost</div>
+            <div class="feature"><span>Head</span> Aimbot</div>
+            <div class="feature"><span>ESP</span> Box + HP</div>
+        </div>
+    </div>
+    
+    <script>
+        // Check localStorage for cooldown
+        const lastGen = localStorage.getItem('zonhub_lastkey');
+        const now = Date.now();
+        
+        if (lastGen) {
+            const remaining = 24*60*60*1000 - (now - parseInt(lastGen));
+            if (remaining > 0) {
+                const h = Math.floor(remaining / (60*60*1000));
+                const m = Math.floor((remaining % (60*60*1000)) / (60*1000));
+                document.getElementById('timer').textContent = `Next key available in: ${h}h ${m}m`;
+            } else {
+                showGenerator();
+            }
+        } else {
+            showGenerator();
+        }
+        
+        function showGenerator() {
+            document.getElementById('timer').innerHTML = '<button class="offer-btn" style="padding:10px 20px;font-size:14px;" onclick="generateKey()">GENERATE KEY</button>';
+        }
+        
+        function generateKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const c1 = Array.from({length:6}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+            const c2 = Array.from({length:6}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+            const key = `ZH-${c1}-${c2}`;
+            
+            document.getElementById('keyCode').textContent = key;
+            document.getElementById('keyResult').style.display = 'block';
+            document.getElementById('timer').style.display = 'none';
+            
+            localStorage.setItem('zonhub_lastkey', now);
+        }
+        
+        function copyKey() {
+            const key = document.getElementById('keyCode').textContent;
+            navigator.clipboard.writeText(key).then(() => {
+                alert('Key copied!');
+            });
+        }
+    </script>
+</body>
+</html>
