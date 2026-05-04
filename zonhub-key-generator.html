@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonhub - Key Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a14 0%, #12121f 50%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(20, 25, 40, 0.95);
+            padding: 40px 35px;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 170, 255, 0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 5px;
+            letter-spacing: 8px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .version { color: #00ff88; font-size: 12px; letter-spacing: 3px; margin-bottom: 25px; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, #333, transparent); margin: 25px 0; }
+        .offer-box {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 30px 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+        .offer-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .offer-title { color: #fff; font-size: 18px; margin-bottom: 8px; font-weight: 600; }
+        .offer-desc { color: #888; font-size: 13px; margin-bottom: 20px; line-height: 1.5; }
+        .offer-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            color: #0a0a14;
+            padding: 15px 45px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.25);
+        }
+        .offer-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4); }
+        .key-result { display: none; background: #0f3460; padding: 25px; border-radius: 18px; margin-bottom: 20px; border: 2px solid #00ff88; }
+        .key-label { font-size: 11px; color: #888; margin-bottom: 10px; letter-spacing: 3px; }
+        .key-code { background: #16213e; padding: 18px 20px; border-radius: 12px; font-size: 20px; font-family: 'Courier New', monospace; color: #00ff88; letter-spacing: 4px; word-break: break-all; }
+        .copy-btn { background: #00ff88; color: #0a0a14; border: none; padding: 14px 40px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 18px; font-size: 14px; transition: all 0.3s; }
+        .copy-btn:hover { background: #00cc6a; transform: scale(1.05); }
+        .timer { color: #ff6b6b; font-size: 14px; margin-top: 20px; padding: 15px; background: rgba(255, 107, 107, 0.1); border-radius: 10px; border: 1px solid rgba(255, 107, 107, 0.2); }
+        .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+        .feature { background: rgba(26, 26, 46, 0.8); padding: 15px 10px; border-radius: 12px; font-size: 12px; }
+        .feature span { color: #00d4ff; font-weight: 600; display: block; margin-top: 5px; }
+        .footer { margin-top: 25px; font-size: 11px; color: #555; }
+        .status { display: inline-block; width: 8px; height: 8px; background: #00ff88; border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .steps { display: none; text-align: left; margin-top: 15px; }
+        .step { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 10px; background: rgba(0, 212, 255, 0.05); border-radius: 8px; }
+        .step-num { background: #00d4ff; color: #0a0a14; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; flex-shrink: 0; }
+        .step-text { color: #aaa; font-size: 12px; }
+        .gen-btn { background: linear-gradient(135deg, #00d4ff, #00ff88); border: none; color: #0a0a14; padding: 12px 30px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 13px; margin-top: 15px; }
+        .copied { color: #00ff88; font-size: 12px; margin-top: 10px; display: none; }
+        .redirect-msg { display: none; color: #00ff88; margin-top: 15px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ZONHUB</h1>
+        <p class="version">KEY GENERATOR v1.0</p>
+        <div class="divider"></div>
+
+        <div class="offer-box" id="offerBox">
+            <div class="offer-badge">FREE KEY</div>
+            <p class="offer-title">Dapatkan Key Gratis!</p>
+            <p class="offer-desc">Selesaikan offer di bawah untuk dapat key Zonhub (24 Jam)</p>
+            <a href="https://link-hub.net/5542551/THaaV694r9YV" target="_blank" class="offer-btn">DAPATKAN KEY FREE</a>
+
+            <div class="steps" id="steps">
+                <div class="step"><div class="step-num">1</div><div class="step-text">Klik tombol di atas</div></div>
+                <div class="step"><div class="step-num">2</div><div class="step-text">Selesaikan 1 offer singkat</div></div>
+                <div class="step"><div class="step-num">3</div><div class="step-text">Kembali ke sini & klik GENERATE</div></div>
+            </div>
+        </div>
+
+        <div class="key-result" id="keyResult">
+            <p class="key-label">YOUR KEY</p>
+            <div class="key-code" id="keyCode">ZH-XXXXXX-XXXXXX</div>
+            <button class="copy-btn" onclick="copyKey()">COPY KEY</button>
+            <p class="copied" id="copied">✓ Key berhasil disalin!</p>
+        </div>
+
+        <div class="timer" id="timerBox">
+            <span class="status"></span>
+            <span id="timerText">Selesaikan offer untuk unlock</span>
+            <button class="gen-btn" id="genBtn" style="display:none;" onclick="generateKey()">GENERATE KEY</button>
+        </div>
+
+        <p class="redirect-msg" id="redirectMsg">Redirecting setelah offer selesai...</p>
+
+        <div class="divider"></div>
+
+        <div class="features">
+            <div class="feature"><span>24 JAM</span>Valid Duration</div>
+            <div class="feature"><span>HEAD</span>Auto Aim</div>
+            <div class="feature"><span>ESP</span>Player Box</div>
+            <div class="feature"><span>HP BAR</span>Health Display</div>
+        </div>
+
+        <div class="footer"><span class="status"></span>System Active</div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'zonhub_last_key';
+        const KEY_COOLDOWN = 24 * 60 * 60 * 1000;
+        const KEY_PREFIX = 'ZH';
+
+        function genKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let p1 = '', p2 = '';
+            for (let i = 0; i < 6; i++) {
+                p1 += chars[Math.floor(Math.random() * chars.length)];
+                p2 += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return `${KEY_PREFIX}-${p1}-${p2}`;
+        }
+
+        function fmt(ms) {
+            const h = Math.floor(ms / 3600000);
+            const m = Math.floor((ms % 3600000) / 60000);
+            return h > 0 ? `${h} jam ${m} menit` : `${m} menit`;
+        }
+
+        function checkCooldown() {
+            const last = localStorage.getItem(STORAGE_KEY);
+            const now = Date.now();
+
+            if (last) {
+                const elapsed = now - parseInt(last);
+                const remaining = KEY_COOLDOWN - elapsed;
+                if (remaining > 0) {
+                    document.getElementById('timerText').textContent = `Key berikutnya: ${fmt(remaining)}`;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function generateKey() {
+            const key = genKey();
+            document.getElementById('keyCode').textContent = key;
+            document.getElementById('keyResult').style.display = 'block';
+            document.getElementById('genBtn').style.display = 'none';
+            localStorage.setItem(STORAGE_KEY, Date.now());
+            copyKey();
+            startTimer();
+        }
+
+        function copyKey() {
+            const key = document.getElementById('keyCode').textContent;
+            if (!key || key === 'ZH-XXXXXX-XXXXXX') return;
+            navigator.clipboard.writeText(key).then(() => {
+                document.getElementById('copied').style.display = 'block';
+                setTimeout(() => document.getElementById('copied').style.display = 'none', 3000);
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = key;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                document.getElementById('copied').style.display = 'block';
+            });
+        }
+
+        function startTimer() {
+            const interval = setInterval(() => {
+                const last = localStorage.getItem(STORAGE_KEY);
+                if (!last) { clearInterval(interval); return; }
+                const remaining = KEY_COOLDOWN - (Date.now() - parseInt(last));
+                if (remaining > 0) {
+                    document.getElementById('timerText').textContent = `Next key: ${fmt(remaining)}`;
+                } else {
+                    document.getElementById('timerText').textContent = 'Key siap!';
+                    document.getElementById('genBtn').style.display = 'inline-block';
+                    clearInterval(interval);
+                }
+            }, 1000);
+        }
+
+        function init() {
+            const canGen = checkCooldown();
+            if (canGen) {
+                document.getElementById('timerText').innerHTML = 'Klik tombol di atas untuk mulai<br><button class="gen-btn" onclick="generateKey()">GENERATE KEY</button>';
+                document.getElementById('steps').style.display = 'block';
+            } else {
+                startTimer();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
